@@ -10,4 +10,6 @@ class PrijavaSTokenZaslon : Zaslon {
     override fun Izris(){
         Text("Prijava token")
     }
+    override fun Naslov(): String{return "Token"}
+
 }

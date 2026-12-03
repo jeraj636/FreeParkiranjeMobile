@@ -4,6 +4,7 @@ import static androidx.compose.runtime.SnapshotStateKt.mutableStateOf;
 import static androidx.compose.runtime.SnapshotStateKt.structuralEqualityPolicy;
 
 import android.content.Context;
+import android.util.Log;
 
 import androidx.annotation.Nullable;
 import androidx.compose.runtime.MutableState;
@@ -18,6 +19,7 @@ import si.freeparkiranje.app.logika.api.modeli.prijavaToken.PrijavaTokenRequest;
 import si.freeparkiranje.app.logika.api.modeli.prijavaToken.PrijavaTokenResponse;
 import si.freeparkiranje.app.logika.api.modeli.registracija.RegistracijaRequest;
 import si.freeparkiranje.app.logika.api.modeli.registracija.RegistracijaResponse;
+import si.freeparkiranje.app.logika.jaz.Jaz;
 import si.freeparkiranje.app.logika.prijavniSistem.token.Token;
 
 public class PrijavniSistem {
@@ -38,8 +40,11 @@ public class PrijavniSistem {
                         || rezultat == null
                         || !rezultat.ok()) {
                     Token.pobrisi(con);
+                    aliSemPrijavljen.setValue(false);
                     return false;
                 }
+                aliSemPrijavljen.setValue(true);
+                Jaz.init();
                 return true;
             } catch (IOException e) {
                 Token.pobrisi(con);
@@ -55,6 +60,9 @@ public class PrijavniSistem {
             PrijavaAndroidResponse rezultat = response.body();
             if (response.isSuccessful() && rezultat != null && rezultat.ok()) {
                 Token.setToken(con, rezultat.getToken());
+                Log.d("neki", "prijaviMe: "+rezultat.getToken());
+                aliSemPrijavljen.setValue(true);
+                Jaz.init();
                 return true;
             } else {
                 throw new NapakaPriPrijavi("Napačno uporabniško ime ali geslo");
@@ -80,6 +88,7 @@ public class PrijavniSistem {
     }
 
     public static void odjaviMe(Context con) {
+        aliSemPrijavljen.setValue(false);
         Token.pobrisi(con);
     }
 

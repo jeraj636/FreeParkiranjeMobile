@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -19,11 +20,13 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import si.freeparkiranje.app.logika.jaz.Jaz
 import si.freeparkiranje.app.logika.prijavniSistem.PrijavniSistem
 import si.freeparkiranje.app.zasloni.UpraviteljZaslonov
 import si.freeparkiranje.app.zasloni.Zaslon
@@ -52,7 +55,7 @@ class PrijavaZaslon(
                 horizontalArrangement = Arrangement.Center
             ) {
                 Column {
-                    Text(text = "Prijava:")
+                    Text("Prijava:", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.secondary)
                     Spacer(Modifier.height(10.dp))
 
                     OutlinedTextField(
@@ -121,4 +124,6 @@ class PrijavaZaslon(
             }
         }
     }
+    override fun Naslov(): String{return "Prijava"}
+
 }

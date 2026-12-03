@@ -5,4 +5,7 @@ import androidx.compose.runtime.Composable
 interface Zaslon {
     @Composable
     public fun Izris();
+
+    public fun Naslov(): String;
+
 }

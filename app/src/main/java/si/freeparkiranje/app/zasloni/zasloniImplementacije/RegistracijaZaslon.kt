@@ -9,4 +9,6 @@ class RegistracijaZaslon : Zaslon {
     override fun Izris(){
         Text("Registracija")
     }
+    override fun Naslov(): String{return "Registracija"}
+
 }

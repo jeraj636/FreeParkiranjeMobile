@@ -12,10 +12,10 @@ object UpraviteljZaslonov : Zaslon {
 
     var trenutniZaslon by mutableStateOf<Zaslon?>(null)
         private set
-
     fun nastaviZacetniZaslon(zaslon: Zaslon) {
         trenutniZaslon = zaslon
     }
+
 
     fun odpri(zaslon: Zaslon) {
         trenutniZaslon = zaslon
@@ -24,5 +24,8 @@ object UpraviteljZaslonov : Zaslon {
     @Composable
     override fun Izris() {
         trenutniZaslon?.Izris()
+    }
+    override fun Naslov(): String {
+        return trenutniZaslon?.Naslov() ?: ""
     }
 }
