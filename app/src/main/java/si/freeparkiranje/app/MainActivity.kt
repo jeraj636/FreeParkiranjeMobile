@@ -35,15 +35,16 @@ class MainActivity : ComponentActivity() {
             FreeParkiranjeTheme {
                 val context = LocalContext.current
 
-                val registracijaZaslon = RegistracijaZaslon();
-                val prijavaSTokenZaslon = PrijavaSTokenZaslon();
-                val parkirisceZaslon = ParkirisceZaslon();
-                val adminZaslon = AdminZaslon();
-                val avtiZaslon = AvtiZaslon();
-                val pogovorZaslon = PogovorZaslon();
-                val rezervacijaZaslon = RezervacijaZaslon();
+                val prijavaSTokenZaslon = PrijavaSTokenZaslon()
+                val parkirisceZaslon = ParkirisceZaslon()
+                val adminZaslon = AdminZaslon()
+                val avtiZaslon = AvtiZaslon()
+                val pogovorZaslon = PogovorZaslon()
+                val rezervacijaZaslon = RezervacijaZaslon()
 
-                val prijavaZaslon = PrijavaZaslon(registracijaZaslon, parkirisceZaslon, context);
+                val registracijaZaslon = RegistracijaZaslon(parkirisceZaslon)
+                val prijavaZaslon = PrijavaZaslon(registracijaZaslon, parkirisceZaslon, context)
+                registracijaZaslon.prijavaZaslon = prijavaZaslon
 
                 UpraviteljZaslonov.nastaviZacetniZaslon(prijavaSTokenZaslon);
                 val coroutineScope = rememberCoroutineScope()

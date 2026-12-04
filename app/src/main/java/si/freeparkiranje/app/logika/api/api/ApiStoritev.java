@@ -11,6 +11,13 @@ import si.freeparkiranje.app.logika.api.modeli.prijavaToken.PrijavaTokenRequest;
 import si.freeparkiranje.app.logika.api.modeli.prijavaToken.PrijavaTokenResponse;
 import si.freeparkiranje.app.logika.api.modeli.registracija.RegistracijaRequest;
 import si.freeparkiranje.app.logika.api.modeli.registracija.RegistracijaResponse;
+import retrofit2.http.Path;
+import si.freeparkiranje.app.logika.api.modeli.Response;
+import si.freeparkiranje.app.logika.api.modeli.avto.AvtoRequest;
+import si.freeparkiranje.app.logika.api.modeli.prostost.ProstostRequest;
+import si.freeparkiranje.app.logika.api.modeli.prostost.ProstostResponse;
+import si.freeparkiranje.app.logika.api.modeli.rezervacija.RezervacijaRequest;
+import si.freeparkiranje.app.logika.api.modeli.parkirplaci.ParkirplaciResponse;
 
 public interface ApiStoritev {
     @POST("prijavaAndroid")
@@ -18,10 +25,23 @@ public interface ApiStoritev {
 
     @POST("prijavaToken")
     Call<PrijavaTokenResponse> prijavaToken(@Body PrijavaTokenRequest zahteva);
+
     @POST("registracija")
     Call<RegistracijaResponse> registracija(@Body RegistracijaRequest zahteva);
 
     @POST("jaz")
     Call<JazResponse> jaz(@Body JazRequest zahteva);
+
+    @POST("avto/{akcija}")
+    Call<Response> avto(@Path("akcija") String akcija, @Body AvtoRequest zahteva);
+
+    @POST("prostost")
+    Call<ProstostResponse> prostost(@Body ProstostRequest zahteva);
+
+    @POST("rezervacija/{akcija}")
+    Call<Response> rezervacija(@Path("akcija") String akcija, @Body RezervacijaRequest zahteva);
+
+    @POST("parkirplaci")
+    Call<ParkirplaciResponse> parkirplaci();
 
 }
