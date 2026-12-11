@@ -14,6 +14,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import si.freeparkiranje.app.logika.api.modeli.parkirplaci.Mesto
+import si.freeparkiranje.app.zasloni.osnova.BarvaIzbrano
+import si.freeparkiranje.app.zasloni.osnova.BarvaPlacljivo
+import si.freeparkiranje.app.zasloni.osnova.BarvaProsto
+import si.freeparkiranje.app.zasloni.osnova.BarvaZasedeno
 
 // Barve mest na zemljevidu.
 val BarvaProsto = Color(0xFF4ADE80)       // brezplačno, prosto
@@ -22,8 +26,8 @@ val BarvaZasedeno = Color(0xFFF87171)     // zasedeno
 val BarvaIzbrano = Color(0xFF3B82F6)      // izbrano
 
 /**
- * Nariše parkirišče iz položajev mest (x, y, smer).
- * Ena "enota" je širina navpičnega mesta; navpično mesto je 1 x 2, vodoravno 2 x 1.
+- Nariše parkirišče iz položajev mest (x, y, smer).
+- Ena "enota" je širina navpičnega mesta; navpično mesto je 1 x 2, vodoravno 2 x 1.
  */
 @Composable
 fun Zemljevid(
