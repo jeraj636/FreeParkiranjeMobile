@@ -18,7 +18,8 @@ import si.freeparkiranje.app.logika.api.modeli.prostost.ProstostRequest;
 import si.freeparkiranje.app.logika.api.modeli.prostost.ProstostResponse;
 import si.freeparkiranje.app.logika.api.modeli.rezervacija.RezervacijaRequest;
 import si.freeparkiranje.app.logika.api.modeli.parkirplaci.ParkirplaciResponse;
-
+import si.freeparkiranje.app.logika.api.modeli.rezervacija.RezervacijaIdRequest;
+import si.freeparkiranje.app.logika.api.modeli.rezervacija.RezervacijePrihodnjeResponse;
 public interface ApiStoritev {
     @POST("prijavaAndroid")
     Call<PrijavaAndroidResponse> prijavaAndroid(@Body PrijavaAndroidRequest zahteva);
@@ -44,4 +45,12 @@ public interface ApiStoritev {
     @POST("parkirplaci")
     Call<ParkirplaciResponse> parkirplaci();
 
+    @POST("rezervacija/prihodnje")
+    Call<RezervacijePrihodnjeResponse> mojeRezervacije(@Body RezervacijaIdRequest zahteva);
+
+    @POST("rezervacija/skenslaj")
+    Call<Response> preklicRezervacije(@Body RezervacijaIdRequest zahteva);
+
+    @POST("vip")
+    Call<Response> postaniVip();
 }

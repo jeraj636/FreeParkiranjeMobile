@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -29,14 +30,17 @@ import si.freeparkiranje.app.zasloni.zasloniImplementacije.AvtiZaslon
 import si.freeparkiranje.app.zasloni.zasloniImplementacije.ParkirisceZaslon
 import si.freeparkiranje.app.zasloni.zasloniImplementacije.PogovorZaslon
 import si.freeparkiranje.app.zasloni.zasloniImplementacije.RezervacijaZaslon
+import si.freeparkiranje.app.zasloni.zasloniImplementacije.VipZaslon
 
 @Composable
-fun Zgoraj(prijavaZaslon: Zaslon, con: Context,naslov: String,adminZaslon: AdminZaslon) {
+fun Zgoraj(prijavaZaslon: Zaslon, con: Context, naslov: String, adminZaslon: AdminZaslon) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Spacer(Modifier.height(15.dp))
 
         Row(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 16.dp, end = 8.dp),
             horizontalArrangement = Arrangement.SpaceBetween, // Besedilo levo, gumb desno
             verticalAlignment = Alignment.CenterVertically   // Poravnava po sredini po višini
         ) {
@@ -75,7 +79,6 @@ fun Zgoraj(prijavaZaslon: Zaslon, con: Context,naslov: String,adminZaslon: Admin
     }
 }
 
-
 @Composable
 fun SpodnjiGumb(onClick: () -> Unit, incon: Int, modifier: Modifier, ime: String) {
     Column(
@@ -96,28 +99,24 @@ fun SpodnjiGumb(onClick: () -> Unit, incon: Int, modifier: Modifier, ime: String
 
 @Composable
 fun Spodaj(
-           parkirisceZaslon: ParkirisceZaslon,
-           avtiZaslon: AvtiZaslon,
-           rezervacijaZaslon: RezervacijaZaslon,
-           pogovorZaslon: PogovorZaslon,
-           ) {
+    parkirisceZaslon: ParkirisceZaslon,
+    avtiZaslon: AvtiZaslon,
+    rezervacijaZaslon: RezervacijaZaslon,
+    pogovorZaslon: PogovorZaslon,
+) {
     Column(modifier = Modifier.fillMaxWidth()) {
-
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween, // Besedilo levo, gumb desno
-            verticalAlignment = Alignment.CenterVertically   // Poravnava po sredini po višini
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
-
             val modifier = Modifier.weight(1f)
-            SpodnjiGumb({ UpraviteljZaslonov.odpri(parkirisceZaslon)}, R.drawable.parking, modifier, "Parkirišče")
-            SpodnjiGumb({ UpraviteljZaslonov.odpri(avtiZaslon)}, R.drawable.car, modifier, "Avti")
-            SpodnjiGumb({ UpraviteljZaslonov.odpri(rezervacijaZaslon)}, R.drawable.monitor_small, modifier, "Rezervacije")
-            SpodnjiGumb({ UpraviteljZaslonov.odpri(pogovorZaslon)}, R.drawable.chat_outline, modifier, "Pogovor")
+            SpodnjiGumb({ UpraviteljZaslonov.odpri(parkirisceZaslon) }, R.drawable.parking, modifier, "Parkirišče")
+            SpodnjiGumb({ UpraviteljZaslonov.odpri(avtiZaslon) }, R.drawable.car, modifier, "Avti")
+            SpodnjiGumb({ UpraviteljZaslonov.odpri(rezervacijaZaslon) }, R.drawable.monitor_small, modifier, "Rezervacije")
+            SpodnjiGumb({ UpraviteljZaslonov.odpri(VipZaslon) }, R.drawable.crown, modifier, "VIP")
 
             Spacer(Modifier.height(15.dp))
-
-
         }
     }
 }
@@ -136,11 +135,10 @@ fun Ogrodje(
     pogovorZaslon: PogovorZaslon,
     adminZaslon: AdminZaslon
 ) {
-
     Column(modifier = modifier.fillMaxWidth()) {
         if (aliSemPrijavljen) {
             Row(modifier = Modifier.fillMaxWidth()) {
-                Zgoraj(prijavaZaslon, con,naslov=naslov,adminZaslon)
+                Zgoraj(prijavaZaslon, con, naslov = naslov, adminZaslon)
             }
 
             HorizontalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.primary)
@@ -158,7 +156,12 @@ fun Ogrodje(
             Spacer(Modifier.height(10.dp))
 
             Row(modifier = Modifier.fillMaxWidth()) {
-                Spodaj(parkirisceZaslon = parkirisceZaslon,avtiZaslon = avtiZaslon,rezervacijaZaslon = rezervacijaZaslon,pogovorZaslon = pogovorZaslon)
+                Spodaj(
+                    parkirisceZaslon = parkirisceZaslon,
+                    avtiZaslon = avtiZaslon,
+                    rezervacijaZaslon = rezervacijaZaslon,
+                    pogovorZaslon = pogovorZaslon
+                )
             }
         }
     }
