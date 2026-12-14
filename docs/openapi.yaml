@@ -1,0 +1,370 @@
+openapi: 3.0.3
+info:
+  title: API Dokumentacija
+  version: 1.0.0
+paths:
+  /prijava:
+    post:
+      summary: Prijava uporabnika
+      description: Preveri uporabniško ime in geslo, ustvari sejo ter vrne status prijave.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - upIme
+                - upGeslo
+              properties:
+                upIme:
+                  type: string
+                  example: "janez123"
+                upGeslo:
+                  type: string
+                  format: password
+                  example: "mojegelo123"
+      responses:
+        "200":
+          description: Uspešna ali neuspešna obdelava zahteve (vrne JSON sporočilo)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  info:
+                    type: string
+                    example: "OK"
+
+  /prijavaAndroid:
+    post:
+      summary: Prijava uporabnika za Android (z vračilom žetona)
+      description: Preveri uporabniško ime in geslo, ustvari sejo, shrani zgakuščen token v bazo ter ga vrne odjemalcu.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - upIme
+                - upGeslo
+              properties:
+                upIme:
+                  type: string
+                  example: "janez123"
+                upGeslo:
+                  type: string
+                  format: password
+                  example: "mojegelo123"
+      responses:
+        "200":
+          description: Uspešna prijava vrne status in token, ob napaki pa ustrezno sporočilo.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  info:
+                    type: string
+                    example: "OK"
+                  token:
+                    type: string
+                    example: "4a7d... (64-mestni hex string)"
+
+  /prijavaToken:
+    post:
+      summary: Prijava z obstoječim žetonom
+      description: Preveri veljavnost žetona, najde uporabnika ter vzpostavi novo sejo.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - token
+              properties:
+                token:
+                  type: string
+                  example: "4a7d... (64-mestni hex string)"
+      responses:
+        "200":
+          description: Uspešna vzpostavitev seje ali sporočilo o napaki.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  info:
+                    type: string
+                    example: "OK"
+
+  /registracija:
+    post:
+      summary: Registracija novega uporabnika
+      description: Preveri, ali uporabniško ime že obstaja. Če je prosto, shrani novega uporabnika z zakuščenim geslom.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - upIme
+                - upGeslo
+              properties:
+                upIme:
+                  type: string
+                  example: "novuporabnik"
+                upGeslo:
+                  type: string
+                  format: password
+                  example: "varnogeslo123"
+      responses:
+        "200":
+          description: Vrne informacijo o uspešni registraciji ali obvestilo, da je ime že zasedeno.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  info:
+                    type: string
+                    example: "ok"
+
+  /jaz:
+    post:
+      summary: Podatki o trenutnem uporabniku
+      description: Vrne podatke o prijavljenem uporabniku (ime, vloga) ter seznam njegovih registrskih tablic vozil na podlagi aktivne seje.
+      responses:
+        "200":
+          description: Podatki o uporabniku in njegovih avtomobilih ali obvestilo, da je seja potekla.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  info:
+                    type: string
+                    example: "ok"
+                  role:
+                    type: string
+                    example: "u"
+                  ime:
+                    type: string
+                    example: "janez123"
+                  avti:
+                    type: array
+                    items:
+                      type: string
+                    example: ["LJ-123-AB", "MB-999-XX"]
+
+  /avto:
+    post:
+      summary: Upravljanje z vozili (dodajanje ali brisanje)
+      description: Omogoča dodajanje nove registrske tablice k prijavljenemu uporabniku ali brisanje obstoječe. Zahteva aktivno sejo.
+      parameters:
+        - in: query
+          name: akcija
+          required: true
+          schema:
+            type: string
+            enum: [dodaj, skenslaj]
+          description: Akcija, ki se izvede
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - registrska
+              properties:
+                registrska:
+                  type: string
+                  example: "LJ-123-AB"
+      responses:
+        "200":
+          description: Uspešno izvedena akcija ali obvestilo o napaki.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  info:
+                    type: string
+                    example: "ok"
+
+  /rezervacija:
+    post:
+      summary: Upravljanje z rezervacijami
+      description: Omogoča dodajanje rezervacij, preklic lastnih rezervacij, pregled prihodnjih rezervacij uporabnika ter skrbniški pregled in brisanje.
+      parameters:
+        - in: query
+          name: akcija
+          required: true
+          schema:
+            type: string
+            enum: [dodaj, skenslaj, prihodnje, prihodnjeAdmin, skenslajAdmin]
+          description: Izbira akcije za rezervacije
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                registrska:
+                  type: string
+                  example: "LJ-123-AB"
+                zac:
+                  type: string
+                  format: date-time
+                  example: "2026-06-01 08:00:00"
+                kon:
+                  type: string
+                  format: date-time
+                  example: "2026-06-01 16:00:00"
+                parkingID:
+                  type: integer
+                  example: 1
+                rezervacijaId:
+                  type: integer
+                  example: 42
+      responses:
+        "200":
+          description: Rezultat izvedene operacije (status, napaka ali seznam rezervacij).
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  info:
+                    type: string
+                    example: "ok"
+                  rezervacije:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        zac:
+                          type: string
+                        kon:
+                          type: string
+                        parkingID:
+                          type: integer
+                        registrska:
+                          type: string
+
+  /prostost:
+    post:
+      summary: Preverjanje prostih parkirnih mest
+      description: Vrne seznam ID-jev parkirnih mest, ki niso zasedena v določenem časovnem intervalu (od `zac` do `kon`).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - zac
+                - kon
+              properties:
+                zac:
+                  type: string
+                  format: date-time
+                  example: "2026-06-01 08:00:00"
+                kon:
+                  type: string
+                  format: date-time
+                  example: "2026-06-01 16:00:00"
+      responses:
+        "200":
+          description: Seznam prostih parkirnih mest.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  info:
+                    type: string
+                    example: "ok"
+                  parkirplaci:
+                    type: array
+                    items:
+                      type: integer
+                    example: [1, 3, 5]
+
+  /cudez:
+    post:
+      summary: Obdelava besedila prek AI (Chat/Pogovor)
+      description: Analizira uporabnikovo besedilo s pomočjo AI modela (OpenRouter) glede na obstoječe rezervacije ter določi želeno akcijo ("Rezervacije" ali "Izbris") in časovne parametre.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - besedilo
+              properties:
+                besedilo:
+                  type: string
+                  example: "Rad bi rezerviral parking jutri od osmih do štirih."
+      responses:
+        "200":
+          description: Vrne strukturiran JSON z določeno akcijo, začetkom, koncem in ID-ji rezervacij.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  info:
+                    type: string
+                    example: "ok"
+                  akcija:
+                    type: string
+                    enum: [Rezervacije, Izbris]
+                    example: "Rezervacije"
+                  zac:
+                    type: string
+                    nullable: true
+                    example: "2026-06-01 08:00"
+                  kon:
+                    type: string
+                    nullable: true
+                    example: "2026-06-01 16:00"
+                  id:
+                    type: array
+                    items:
+                      type: integer
+                    example: []
+
+  /parkirplaci:
+    post:
+      summary: Pridobitev vseh parkirnih mest
+      description: Vrne seznam vseh razpoložljivih parkirnih mest iz baze podatkov.
+      responses:
+        "200":
+          description: Seznam vseh parkirnih mest.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  info:
+                    type: string
+                    example: "ok"
+                  parkirplaci:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                    example:
+                      - id: 1
+                        naziv: "Glavno parkirišče A"
+                      - id: 2
+                        naziv: "Parkirišče B"
