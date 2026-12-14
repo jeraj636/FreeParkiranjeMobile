@@ -2,7 +2,7 @@
 
 | Podatek             | Vrednost                                                     |
 | ------------------- | ------------------------------------------------------------ |
-| Člani               | ‹Dopolnite z imeni članov›                                   |
+| Člani               | Jakob Jeraj & Iza Lavtar                                |
 | Repozitorij         | https://github.com/jeraj636/FreeParkitanje-JakobIza          |
 | Platforma in orodja | Android, Kotlin, Jetpack Compose; zaledni API v PHP; MariaDB |
 | Različica dokumenta | 0.2                                                          |
