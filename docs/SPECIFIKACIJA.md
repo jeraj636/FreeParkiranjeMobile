@@ -2,7 +2,7 @@
 
 | Podatek             | Vrednost                                                     |
 | ------------------- | ------------------------------------------------------------ |
-| Člani               | Jakob Jeraj & Iza Lavtar                                |
+| Člani               | Jakob Jeraj & Iza Lavtar                                     |
 | Repozitorij         | https://github.com/jeraj636/FreeParkitanje-JakobIza          |
 | Platforma in orodja | Android, Kotlin, Jetpack Compose; zaledni API v PHP; MariaDB |
 | Različica dokumenta | 0.2                                                          |
@@ -491,7 +491,7 @@ erDiagram
 | `uporabnikID`  | `INT` (FK)  | da       | Tuji ključ na `USER.id`.                            |
 | `avtoID`       | `INT` (FK)  | da       | Tuji ključ na `AVTO.id`.                            |
 
-## **Hramba:** Samo na strežniku (v podatkovni bazi); aplikacija rezervacije ustvarja, pregleduje in preklicuje prek končnih točk `rezervacija/\*`, pri čemer strežnik skrbi za veljavnost in preprečevanje konfliktov.
+#### Hramba: Samo na strežniku (v podatkovni bazi); aplikacija rezervacije ustvarja, pregleduje in preklicuje prek končnih točk `rezervacija/\*`, pri čemer strežnik skrbi za veljavnost in preprečevanje konfliktov.
 
 ## 7. Zunanji vmesniki
 
