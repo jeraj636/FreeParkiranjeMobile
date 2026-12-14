@@ -28,7 +28,6 @@ import si.freeparkiranje.app.zasloni.Zaslon
 import si.freeparkiranje.app.zasloni.zasloniImplementacije.AdminZaslon
 import si.freeparkiranje.app.zasloni.zasloniImplementacije.AvtiZaslon
 import si.freeparkiranje.app.zasloni.zasloniImplementacije.ParkirisceZaslon
-import si.freeparkiranje.app.zasloni.zasloniImplementacije.PogovorZaslon
 import si.freeparkiranje.app.zasloni.zasloniImplementacije.RezervacijaZaslon
 import si.freeparkiranje.app.zasloni.zasloniImplementacije.VipZaslon
 
@@ -102,7 +101,6 @@ fun Spodaj(
     parkirisceZaslon: ParkirisceZaslon,
     avtiZaslon: AvtiZaslon,
     rezervacijaZaslon: RezervacijaZaslon,
-    pogovorZaslon: PogovorZaslon,
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
         Row(
@@ -132,7 +130,6 @@ fun Ogrodje(
     parkirisceZaslon: ParkirisceZaslon,
     avtiZaslon: AvtiZaslon,
     rezervacijaZaslon: RezervacijaZaslon,
-    pogovorZaslon: PogovorZaslon,
     adminZaslon: AdminZaslon
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
@@ -160,7 +157,6 @@ fun Ogrodje(
                     parkirisceZaslon = parkirisceZaslon,
                     avtiZaslon = avtiZaslon,
                     rezervacijaZaslon = rezervacijaZaslon,
-                    pogovorZaslon = pogovorZaslon
                 )
             }
         }

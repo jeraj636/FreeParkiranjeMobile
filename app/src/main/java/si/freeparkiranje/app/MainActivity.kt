@@ -21,7 +21,6 @@ import si.freeparkiranje.app.zasloni.osnova.Ogrodje
 import si.freeparkiranje.app.zasloni.zasloniImplementacije.AdminZaslon
 import si.freeparkiranje.app.zasloni.zasloniImplementacije.AvtiZaslon
 import si.freeparkiranje.app.zasloni.zasloniImplementacije.ParkirisceZaslon
-import si.freeparkiranje.app.zasloni.zasloniImplementacije.PogovorZaslon
 import si.freeparkiranje.app.zasloni.zasloniImplementacije.PrijavaSTokenZaslon
 import si.freeparkiranje.app.zasloni.zasloniImplementacije.PrijavaZaslon
 import si.freeparkiranje.app.zasloni.zasloniImplementacije.RegistracijaZaslon
@@ -39,7 +38,6 @@ class MainActivity : ComponentActivity() {
                 val parkirisceZaslon = ParkirisceZaslon()
                 val adminZaslon = AdminZaslon()
                 val avtiZaslon = AvtiZaslon()
-                val pogovorZaslon = PogovorZaslon()
                 val rezervacijaZaslon = RezervacijaZaslon()
 
                 val registracijaZaslon = RegistracijaZaslon(parkirisceZaslon)
@@ -73,7 +71,6 @@ class MainActivity : ComponentActivity() {
                         parkirisceZaslon = parkirisceZaslon,
                         avtiZaslon =  avtiZaslon,
                         rezervacijaZaslon = rezervacijaZaslon,
-                        pogovorZaslon = pogovorZaslon,
                         adminZaslon = adminZaslon
                     )
                 }

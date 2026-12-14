@@ -47,10 +47,13 @@ public interface ApiStoritev {
 
     @POST("rezervacija/prihodnje")
     Call<RezervacijePrihodnjeResponse> mojeRezervacije(@Body RezervacijaIdRequest zahteva);
+    @POST("rezervacija/prihodnjeAdmin")
+    Call<RezervacijePrihodnjeResponse> adminRezervacije(@Body RezervacijaIdRequest zahteva);
 
     @POST("rezervacija/skenslaj")
     Call<Response> preklicRezervacije(@Body RezervacijaIdRequest zahteva);
-
+    @POST("rezervacija/skenslajAdmin")
+    Call<Response> preklicRezervacijeA(@Body RezervacijaIdRequest zahteva);
     @POST("vip")
     Call<Response> postaniVip();
 }
